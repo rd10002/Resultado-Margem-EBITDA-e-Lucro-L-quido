@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resultado: Margem, EBITDA e Lucro Líquido</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--blue:#2457d6;--bluebg:#edf2ff;--green:#087f5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#142b59,#2457d6);color:white;padding:30px 18px}header .wrap,main{max-width:1180px;margin:auto}h1{margin:0 0 5px;font-size:clamp(24px,4vw,34px)}header p{margin:0;color:#dbe6ff}
+main{padding:24px 18px 48px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 20px #17203308;margin-bottom:18px}
+h2{font-size:19px;margin:0 0 15px}.selector{display:grid;grid-template-columns:minmax(230px,360px) 1fr;gap:16px;align-items:end}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}select,input{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink);font:inherit}input:focus,select:focus{outline:3px solid #2457d622;border-color:var(--blue)}
+.hint{font-size:13px;color:var(--muted);padding-bottom:8px}.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}.field small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#eef2f7;color:#263449}
+.pricebox{background:var(--bluebg);border:1px solid #cddaff;border-radius:12px;padding:16px;margin-bottom:18px}.pricebox small{color:#4b5e8d}.pricebox strong{display:block;font-size:30px;color:#193e9b}
+.delta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.delta-card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:15px 16px}
+.delta-card small{display:block;color:var(--muted);font-weight:650;font-size:12px}
+.delta-card strong{display:block;font-size:25px;margin:4px 0;font-variant-numeric:tabular-nums}
+.delta-card .detail{font-size:12px;color:var(--muted)}
+.delta-card.increase strong{color:#b45309}.delta-card.decrease strong{color:var(--green)}.delta-card.neutral strong{color:var(--ink)}
+@media(max-width:560px){.delta-grid{grid-template-columns:1fr}}
+
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.model{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white}.model h3{margin:0;padding:15px 18px;background:#f8fafc;font-size:17px}.model.new h3{background:var(--bluebg);color:#193e9b}.rows{padding:4px 18px 14px}
+.metric{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf1f6}.metric:last-child{border:0}.metric span{color:var(--muted)}.metric strong{text-align:right;font-variant-numeric:tabular-nums}
+.highlight{background:#f0fdf8;border-radius:10px;padding:12px;margin:12px 0}.highlight span{display:block;color:var(--green);font-size:12px;font-weight:700}.highlight strong{font-size:25px;color:#06664a}
+.status,.note{font-size:12px;color:var(--muted);margin-top:12px}.tag{display:inline-block;background:#e8eefc;color:#23489f;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700;margin-left:8px}
+.tblwrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:normal;vertical-align:middle}td:nth-child(n+5){white-space:nowrap}th{background:#f8fafc;font-size:12px;color:var(--muted)}th:nth-child(-n+4),td:nth-child(-n+4){text-align:left}.up{color:#b45309;font-weight:700}.down{color:var(--green);font-weight:700}
+.cenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px}.scn{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px 0}.scn .tag{margin:0}details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:#23489f;font-size:13px}details .metric{font-size:12px}
+.top td{background:#d4f1de}.model.top{background:#e2f6e9;border-color:#7fc99b}.model.top h3{background:#bfe8cd;color:#14532d}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.tab{background:#e8eefc;color:#23489f}.tab.active{background:var(--blue);color:#fff}
+@media(max-width:720px){.compare{grid-template-columns:1fr}.selector{grid-template-columns:1fr}.panel{padding:16px}}
+
+.dret td:nth-child(n+2),.dret th:nth-child(n+2){text-align:right}
+</style></head>
+<body>
+<header><div class="wrap"><h1>Resultado: Margem, EBITDA e Lucro Líquido</h1><p>Informe os dados e veja o resultado de um modelo tributário por vez, no formato da planilha.</p></div></header>
+<main>
+<section class="panel">
+<h2>1. Situação tributária e modelo</h2>
+<div class="inputs">
+<div class="field"><label for="situacao">Situação tributária</label><select id="situacao"><option value="tributado">Tributado</option><option value="isento">Isento</option><option value="st">Substituição Tributária (ST)</option></select></div>
+<div class="field"><label for="modelo">Modelo tributário</label><select id="modelo"><option value="atual">Atual (ICMS + PIS/COFINS)</option><option value="novo">Novo (ICMS + CBS/IBS)</option></select><small>O resultado é calculado para um modelo por vez, com o preço de venda informado.</small></div>
+</div>
+<div class="hint" id="descricao" style="margin-top:10px"></div>
+</section>
+<section class="panel">
+<h2>2. Dados <span class="tag" id="abaTag">Aba: Tributado</span></h2>
+<div class="inputs" id="campos"></div>
+<div class="actions"><button class="primary" id="calc">Atualizar resultado</button><button class="secondary" id="reset">Restaurar valores da aba</button></div>
+<div class="status" id="status" aria-live="polite">Os resultados são atualizados automaticamente ao alterar os campos.</div>
+</section>
+<section class="panel" id="novoOpts" hidden>
+<h2>3. Premissas do Modelo Novo</h2>
+<div class="inputs">
+<div class="field"><label for="custoNovoModo">Custo utilizado</label><select id="custoNovoModo"><option value="digitado">Usar o custo digitado</option><option value="semPis">Calcular custo sem PIS/COFINS da compra</option></select><small>Na segunda opção, o PIS/COFINS embutido no custo é retirado.</small></div>
+<div class="field"><label for="cbsIbsBaseIcms">CBS/IBS compõe a base de cálculo do ICMS?</label><select id="cbsIbsBaseIcms"><option value="nao">Não — em nenhuma operação</option><option value="venda">Sim — somente na venda</option><option value="compra">Sim — somente na compra</option><option value="ambos">Sim — na venda e na compra</option></select><small>Quando incluída, o ICMS é calculado por dentro sobre a base que contém a CBS/IBS. O custo digitado é tratado como preço sem IVA.</small></div>
+<div class="field"><label for="ivaModo">Como o IVA entra no preço?</label><select id="ivaModo"><option value="fora">Por fora — o preço informado é o preço sem IVA</option><option value="dentro">Embutido — o preço informado é o total, com IVA</option></select><small>Por fora, o IVA é repasse e não reduz a margem. Embutido, o IVA está dentro do preço e a margem o desconta.</small></div>
+</div>
+</section>
+<section class="panel">
+<h2>4. Cálculo com os valores informados</h2>
+<div class="rows" id="passos"></div>
+</section>
+<p class="note">Direitos Exclusivos Rodrigo Egidio de Souza</p>
+</main>
+<script>
+const configs={
+tributado:{aba:'Tributado',desc:'Parâmetros e fórmulas correspondentes à aba Tributado .',fields:[['iva','% IVA',10.5],['reducaoIva','% Redução IVA',0],['icmsCompra','% ICMS na Compra',12],['fretePct','% Frete na Compra',0],['icmsVenda','% ICMS na Venda',22],['pisCompra','% PIS/COFINS na Compra',9.25],['pisVenda','% PIS/COFINS na Venda',9.25],['reducao','% Redução ICMS',45.45],['fot','% FOT',18.18],['comissao','% Comissão',2],['despesas','% Despesas',4.74],['custoFixo','% Custo Fixo',10],['irCsll','% IR/CSLL sobre o EBITDA',34],['precoVenda','Preço de Venda (R$)',150,'money'],['custo','Preço de Custo (R$)',100,'money']]},
+isento:{aba:'Isento',desc:'Parâmetros da aba Isento. ',fields:[['iva','% IVA',10.5],['reducaoIva','% Redução IVA',0],['icmsCompra','% ICMS na Compra',0],['fretePct','% Frete na Compra',0],['icmsVenda','% ICMS na Venda',0],['pisCompra','% PIS/COFINS na Compra',9.25],['pisVenda','% PIS/COFINS na Venda',9.25],['fot','% FOT',18.18],['comissao','% Comissão',2],['despesas','% Despesas',4.74],['custoFixo','% Custo Fixo',10],['irCsll','% IR/CSLL sobre o EBITDA',34],['precoVenda','Preço de Venda (R$)',150,'money'],['custo','Preço de Custo (R$)',100,'money']]},
+st:{aba:'Substituição Tributária',desc:'Parâmetros da aba Substituição Tributária, incluindo MVA e ICMS-ST.',fields:[['iva','% IVA',10.5],['reducaoIva','% Redução IVA',0],['icmsCompra','% ICMS na Compra',12],['fretePct','% Frete na Compra',0],['icmsVenda','% ICMS na Venda',22],['pisCompra','% PIS/COFINS na Compra',9.25],['pisVenda','% PIS/COFINS na Venda',9.25],['reducao','% Redução ICMS',45.45],['fot','% FOT',18.18],['comissao','% Comissão',2],['despesas','% Despesas',4.74],['custoFixo','% Custo Fixo',10],['irCsll','% IR/CSLL sobre o EBITDA',34],['mva','% MVA',30.59],['precoVenda','Preço de Venda (R$)',150,'money'],['custo','Preço de Custo (R$)',100,'money']]}
+};
+const el=id=>document.getElementById(id), current=()=>configs[el('situacao').value];
+const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number.isFinite(v)?v:0);
+const pct=v=>(v*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+const val=id=>Number(el(id).value||0), rate=id=>val(id)/100;
+function renderFields(){
+ const key=el('situacao').value,cfg=current();
+ el('campos').innerHTML=cfg.fields.map(([id,label,def,type])=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" type="number" step="${type==='money'?'0.01':'0.0001'}" value="${def}"><small>${type==='money'?'Informe o valor em reais':'Informe em percentual (%)'}</small></div>`).join('');
+ el('abaTag').textContent='Aba: '+cfg.aba;el('descricao').textContent=cfg.desc;
+ cfg.fields.forEach(([id])=>el(id).addEventListener('input',calculate));calculate();
+}
+function row(label,value){return `<div class="metric"><span>${label}</span><strong>${value}</strong></div>`}
+function show(model,price,items){return `<div class="highlight"><span>${model==='novo'?'PREÇO DE VENDA SUGERIDO':'PREÇO DE VENDA'}</span><strong>${money(price)}</strong></div>`+items.map(([k,v])=>row(k,typeof v==='string'?v:money(v))).join('')}
+function calcNovo(c,custoModo,baseModo,metodo,ivaModo){
+ const incV=baseModo==='venda'||baseModo==='ambos',incC=baseModo==='compra'||baseModo==='ambos';
+ const {ivaEfetivo,ic,pc,icmsRate,com,desp,fot,sale,cost,st,exempt,iv,mva,target,fotSobreVendaAtual,pisSale}=c;
+ const fora=ivaModo==='fora';
+ const fr=c.frete||0;
+ const costBaseNew=custoModo==='semPis'?cost-((cost*(1-fr)-(cost*ic))*pc):cost;
+ // Compra: IVA (crédito) = custo sem ICMS × v. Se CBS/IBS entra na base do ICMS, a nota de compra é por dentro:
+ // nota = (custo×(1−ic) + IVA) ÷ (1−ic) e ICMS compra = nota × ic. O custo capado (nota − ICMS − IVA) não muda: o ICMS sobre o IVA é crédito.
+ // O custo digitado é o preço sem IVA, com ICMS por dentro. Com CBS/IBS na base do ICMS, ele já contém o ICMS sobre o IVA:
+ // base por dentro (pbCompra) = custo ÷ (1 + v×ic); nota = pbCompra×(1+v); custo sem IVA = nota − IVA.
+ const pbCompra=incC?costBaseNew/(1+ivaEfetivo*ic):costBaseNew;
+ const baseIvaCompra=pbCompra*(1-ic);
+ const ivaCompra=baseIvaCompra*ivaEfetivo;
+ const costWithIva=incC?(baseIvaCompra+ivaCompra)/(1-ic):costBaseNew+ivaCompra;
+ const icmsBuyNew=incC?costWithIva*ic:costBaseNew*ic;
+ const costCapNew=costWithIva-icmsBuyNew-ivaCompra;
+ // FORA: P = base (ICMS por dentro, sem IVA). IVA = P×(1−i)×v, somado na nota. Sim: ICMS = P×(1+v)×i, nota = P×(1+v).
+ //       Margem = nota − ICMS − IVA − custo − comissão − FOT (IVA e ICMS sobre o IVA são repasse). Denominador: 1 − i − com − fot − alvo.
+ // DENTRO: P = total (líquido + IVA + ICMS). Sim: ICMS = P×i ; líquido = P(1−i)/(1+v). Não: líquido = P(1−i)/d, d = 1+v(1−i) ; ICMS = (P−IVA)×i.
+ const d=1+ivaEfetivo*(1-icmsRate);
+ let icmsRatioNew,ivaRatioNew;
+ if(fora){icmsRatioNew=incV?icmsRate*(1+ivaEfetivo)/(1+ivaEfetivo*icmsRate):icmsRate;ivaRatioNew=0;}
+ else{
+  icmsRatioNew=incV?icmsRate:icmsRate/d;
+  ivaRatioNew=incV?ivaEfetivo*(1-icmsRate)/(1+ivaEfetivo):ivaEfetivo*(1-icmsRate)/d;
+ }
+ const denominator=1-icmsRatioNew-ivaRatioNew-com-desp-fotSobreVendaAtual-target;
+ const retirarPis=metodo==='retirarPis';
+ const informado=metodo==='informado';
+ if(!retirarPis&&!informado&&denominator<=0)return {erro:true};
+ const newPrice=informado?sale:retirarPis?(sale-pisSale):costCapNew/denominator;
+ const newCommission=newPrice*com;
+ const newDesp=newPrice*desp;
+ // FORA + Sim: o preço sugerido é o preço sem IVA (nota − IVA) e inclui o ICMS sobre o IVA; pb = base do ICMS por dentro sem esse ICMS extra.
+ const pb=(fora&&incV)?newPrice/(1+ivaEfetivo*icmsRate):newPrice;
+ const baseIva=fora?pb*(1-icmsRate):newPrice*(1-icmsRate)/(incV?1+ivaEfetivo:d);
+ const newTaxSale=baseIva*ivaEfetivo;
+ let newIcmsSale,baseIcms=null;
+ if(fora){
+  baseIcms=incV?(baseIva+newTaxSale)/(1-icmsRate):newPrice;
+  newIcmsSale=baseIcms*icmsRate;
+ }else{
+  newIcmsSale=incV?newPrice*icmsRate:(newPrice-newTaxSale)*icmsRate;
+ }
+ const notaBase=fora?baseIva+newTaxSale+newIcmsSale:newPrice; // valor da nota sem ST
+ let newFot,newST=0;
+ if(st){
+  newST=(newPrice*(1+mva))*icmsRate-newIcmsSale;
+  newFot=(((newPrice*(1-icmsRate)/(1-iv)-newPrice)+(newPrice*(1+mva)*(1-icmsRate)/(1-iv)-(newPrice*(1+mva))))*fot);
+ }else{
+  newFot=exempt?((newPrice/(1-.22))*.22)*fot:((newPrice*(1-icmsRate)/(1-iv)-newPrice)*fot);
+ }
+ const newContribution=notaBase-costCapNew-newCommission-newDesp-newIcmsSale-newFot-newTaxSale;
+ const newContributionPct=newContribution/newPrice;
+ const newMarkup=newPrice/costWithIva-1,newMargin=(newPrice-costWithIva)/newPrice;
+ const newFinalPrice=notaBase+(st?newST:0);
+ const ivaItem=['IVA na venda',newTaxSale];
+ const items=[
+  ['Preço de custo com IVA',costWithIva],['Preço de custo capado',costCapNew],['Comissão',newCommission],['Despesas',newDesp],['ICMS na venda',newIcmsSale],['ICMS na compra',icmsBuyNew],
+  ivaItem,...(st?[['ICMS-ST',newST]]:[]),['FOT',newFot],['Markup',pct(newMarkup)],['Margem',pct(newMargin)],['Margem de contribuição',newContribution],['% de contribuição',pct(newContributionPct)],[fora?(st?'Preço final (+ IVA + ST)':'Preço final (+ IVA)'):(st?'Preço final (+ ST)':'Preço final'),newFinalPrice]
+ ];
+ const steps=[];let nPasso=0;
+ const L=t=>(++nPasso)+'. '+t;
+ steps.push(['#Compra','']);
+ const fAj=(1-ic).toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4});
+ steps.push([L('Base do IVA (exclui o ICMS)'),money(costBaseNew)+' × (1 − '+pct(ic)+')'+(incC?' ÷ (1 + '+pct(ivaEfetivo)+' × '+pct(ic)+')':'')+' = '+money(baseIvaCompra)]);
+ steps.push([L('IVA'),money(baseIvaCompra)+' × '+pct(ivaEfetivo)+' = '+money(ivaCompra)]);
+ if(!incC)steps.push([L('Custo com IVA (custo + IVA)'),money(costBaseNew)+' + '+money(ivaCompra)+' = '+money(costWithIva)]);
+ if(incC)steps.push([L('Base do ICMS acrescida do IVA'),'('+money(baseIvaCompra)+' + '+money(ivaCompra)+') ÷ '+fAj+' = '+money(costWithIva)]);
+ steps.push([L(incC?'ICMS por dentro':'ICMS sobre o custo'),money(incC?costWithIva:costBaseNew)+' × '+pct(ic)+' = '+money(icmsBuyNew)]);
+ steps.push([L('Custo capado'),money(costWithIva)+' − '+money(icmsBuyNew)+' − '+money(ivaCompra)+' = '+money(costCapNew)]);
+ const fot1=newPrice*(1-icmsRate)/(1-iv)-newPrice;
+ const fot2=st?newPrice*(1+mva)*(1-icmsRate)/(1-iv)-newPrice*(1+mva):0;
+ const pushST=()=>{if(st)steps.push([L('ICMS-ST'),money(newPrice)+' × (1 + '+pct(mva)+') × '+pct(icmsRate)+' − '+money(newIcmsSale)+' = '+money(newST)]);};
+ const pushFOT=()=>{let t;if(st)t='('+money(fot1)+' + '+money(fot2)+') × '+pct(fot)+' = '+money(newFot);else if(exempt)t='('+money(newPrice)+' ÷ (1 − 22,00%) × 22,00%) × '+pct(fot)+' = '+money(newFot);else t='('+money(newPrice)+' × (1 − '+pct(icmsRate)+') ÷ (1 − '+pct(iv)+') − '+money(newPrice)+') × '+pct(fot)+' = '+money(newFot);steps.push([L('FOT'),t]);};
+ nPasso=0;steps.push(['#Venda','']);
+ if(fora){
+  steps.push([L('Preço de venda sugerido (sem IVA)'),money(newPrice)]);
+  steps.push([L('Base do IVA (exclui o ICMS)'),money(newPrice)+' × (1 − '+pct(icmsRate)+')'+(incV?' ÷ (1 + '+pct(ivaEfetivo)+' × '+pct(icmsRate)+')':'')+' = '+money(baseIva)]);
+  steps.push([L('IVA'),money(baseIva)+' × '+pct(ivaEfetivo)+' = '+money(newTaxSale)]);
+  if(incV){
+   steps.push([L('Base do ICMS acrescida do IVA'),'('+money(baseIva)+' + '+money(newTaxSale)+') ÷ '+(1-icmsRate).toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4})+' = '+money(baseIcms)]);
+   steps.push([L('ICMS por dentro'),money(baseIcms)+' × '+pct(icmsRate)+' = '+money(newIcmsSale)]);
+  }else{
+   steps.push([L('ICMS sobre o preço de venda'),money(newPrice)+' × '+pct(icmsRate)+' = '+money(newIcmsSale)]);
+  }
+  pushST();
+  steps.push([L('Preço final (nota) = líquido + IVA + ICMS'+(st?' + ST':'')),money(baseIva)+' + '+money(newTaxSale)+' + '+money(newIcmsSale)+(st?' + '+money(newST):'')+' = '+money(notaBase+(st?newST:0))]);
+  pushFOT();
+  steps.push([L('Receita líquida ('+(st?'IVA e ST deduzidos':'IVA deduzido')+')'),money(notaBase+(st?newST:0))+' − '+money(newTaxSale)+(st?' − '+money(newST):'')+' = '+money(notaBase-newTaxSale)]);
+  steps.push([L('Margem de contribuição (despesas sem IVA)'),money(notaBase-newTaxSale)+' − '+money(newIcmsSale)+' − '+money(costCapNew)+' − '+money(newCommission)+' − '+money(newDesp)+' − '+money(newFot)+' = '+money(newContribution)]);
+ }else{
+  steps.push([L('Preço de venda (ICMS e IVA embutidos)'),money(newPrice)]);
+  if(incV){
+   steps.push([L('ICMS por dentro'),money(newPrice)+' × '+pct(icmsRate)+' = '+money(newIcmsSale)]);
+   steps.push([L('Base do IVA (exclui o ICMS)'),money(newPrice)+' × (1 − '+pct(icmsRate)+') ÷ (1 + '+pct(ivaEfetivo)+') = '+money(baseIva)]);
+   steps.push([L('IVA'),money(baseIva)+' × '+pct(ivaEfetivo)+' = '+money(newTaxSale)]);
+  }else{
+   steps.push([L('Base do IVA (exclui o ICMS)'),money(newPrice)+' × (1 − '+pct(icmsRate)+') ÷ (1 + '+pct(ivaEfetivo)+' × (1 − '+pct(icmsRate)+')) = '+money(baseIva)]);
+   steps.push([L('IVA'),money(baseIva)+' × '+pct(ivaEfetivo)+' = '+money(newTaxSale)]);
+   steps.push([L('ICMS sobre o preço sem o IVA'),'('+money(newPrice)+' − '+money(newTaxSale)+') × '+pct(icmsRate)+' = '+money(newIcmsSale)]);
+  }
+  pushST();
+  steps.push([L('Prova: líquido + IVA + ICMS = preço de venda'),money(baseIva)+' + '+money(newTaxSale)+' + '+money(newIcmsSale)+' = '+money(baseIva+newTaxSale+newIcmsSale)]);
+  pushFOT();
+  steps.push([L('Margem de contribuição'),money(newPrice)+' − '+money(costCapNew)+' − '+money(newCommission)+' − '+money(newDesp)+' − '+money(newIcmsSale)+' − '+money(newFot)+' − '+money(newTaxSale)+' = '+money(newContribution)]);
+ }
+ return {newPrice,newFinalPrice,newContributionPct,newContribution,items,steps};
+}
+const stepRows=a=>a.map(([k,v])=>k[0]==='#'?`<h4 style="margin:14px 0 4px;font-size:14px;color:#23489f">${k.slice(1)}</h4>`:row(k,v)).join('');
+function calculate(){
+ const cfg=current(), sit=el('situacao').value, modelo=el('modelo').value, iva=rate('iva'), reducaoIva=rate('reducaoIva'), ivaEfetivo=iva*(1-reducaoIva), ic=rate('icmsCompra'), iv=rate('icmsVenda'), pc=rate('pisCompra'), pv=rate('pisVenda'), red=(sit==='isento'?0:rate('reducao')), fot=rate('fot'), com=rate('comissao'), desp=rate('despesas'), cf=rate('custoFixo'), ir=rate('irCsll'), frete=rate('fretePct'), sale=val('precoVenda'), cost=val('custo'), st=sit==='st', exempt=sit==='isento';
+ if(!(sale>0)||!(cost>0)){el('status').textContent='Informe preço de venda e custo maiores que zero.';return}
+ el('novoOpts').hidden=modelo!=='novo';
+ const icmsRate=iv*(1-red), icmsBuy=cost*(1-frete)*ic, icEf=ic*(1-frete);
+ let steps=[],n=0;
+ const H=t=>{steps.push(['#'+t,'']);n=0},S=(k,v)=>steps.push([(++n)+'. '+k,v]);
+ let contribution,base,recLiq,recTxt;
+ if(modelo==='atual'){
+  const basePis=cost*(1-frete)-icmsBuy, credPis=basePis*pc, costCap=cost-icmsBuy-credPis;
+  const commission=sale*com, despesas=sale*desp, icmsSale=sale*icmsRate, pisSale=(sale-icmsSale)*pv;
+  let stValue=0,fotValue,mva=0;
+  if(st){mva=rate('mva');stValue=(sale*(1+mva))*icmsRate-icmsSale;fotValue=(((sale*(1-icmsRate)/(1-iv)-sale)+(sale*(1+mva)*(1-icmsRate)/(1-iv)-(sale*(1+mva))))*fot);}
+  else fotValue=exempt?((sale/(1-.22))*.22)*fot:((sale*(1-icmsRate)/(1-iv)-sale)*fot);
+  contribution=sale-costCap-icmsSale-fotValue-pisSale-commission-despesas;
+  base=sale;recLiq=sale-icmsSale-pisSale-fotValue;recTxt=money(sale)+' − '+money(icmsSale)+' − '+money(pisSale)+(fotValue>0?' − '+money(fotValue):'');
+  H('Dados informados');S('Preço de venda',money(sale));S('Custo',money(cost));
+  H('Compra');
+  if(frete>0){S('Frete na compra',money(cost)+' × '+pct(frete)+' = '+money(cost*frete));S('Base do ICMS (custo − frete)',money(cost)+' − '+money(cost*frete)+' = '+money(cost*(1-frete)));}
+  S('Crédito de ICMS',money(cost*(1-frete))+' × '+pct(ic)+' = '+money(icmsBuy));
+  S('Base do PIS/COFINS (exclui o ICMS)',money(cost*(1-frete))+' − '+money(icmsBuy)+' = '+money(basePis));
+  S('Crédito de PIS/COFINS',money(basePis)+' × '+pct(pc)+' = '+money(credPis));
+  S('Custo líquido (capado)',money(cost)+' − '+money(icmsBuy)+' − '+money(credPis)+' = '+money(costCap));
+  H('Venda');
+  S('Débito de ICMS',money(sale)+' × '+pct(icmsRate)+' = '+money(icmsSale));
+  S('Base do PIS/COFINS (exclui o ICMS)',money(sale)+' − '+money(icmsSale)+' = '+money(sale-icmsSale));
+  S('Débito de PIS/COFINS',money(sale-icmsSale)+' × '+pct(pv)+' = '+money(pisSale));
+  if(st)S('ICMS-ST',money(sale)+' × (1 + '+pct(mva)+') × '+pct(icmsRate)+' − '+money(icmsSale)+' = '+money(stValue));
+  S('Comissão',money(sale)+' × '+pct(com)+' = '+money(commission));
+  S('Despesas',money(sale)+' × '+pct(desp)+' = '+money(despesas));
+  if(fot>0)S('FOT',money(fotValue));
+  S('Margem de contribuição',money(sale)+' − '+money(costCap)+' − '+money(icmsSale)+' − '+money(pisSale)+' − '+money(commission)+' − '+money(despesas)+(fot>0?' − '+money(fotValue):'')+' = '+money(contribution));
+ }else{
+  const ctx={frete,ivaEfetivo,ic:icEf,pc,icmsRate,com,desp,fot,sale,cost,st,exempt,iv,mva:st?rate('mva'):0,target:0,fotSobreVendaAtual:0,pisSale:0};
+  const r=calcNovo(ctx,el('custoNovoModo').value,el('cbsIbsBaseIcms').value,'informado',el('ivaModo').value);
+  contribution=r.newContribution;base=r.newPrice;
+  const gi=n=>(r.items.find(x=>x[0]===n)||[0,0])[1], icmsV=gi('ICMS na venda'), ivaV=gi('IVA na venda'), fotV=gi('FOT'), fotTxt=fotV>0?' − '+money(fotV):'';
+  if(el('ivaModo').value==='dentro'){recLiq=base-icmsV-ivaV-fotV;recTxt=money(base)+' − '+money(icmsV)+' − '+money(ivaV)+fotTxt;}
+  else{recLiq=base-icmsV-fotV;recTxt=money(base)+' − '+money(icmsV)+fotTxt;}
+  H('Dados informados');S('Preço de venda',money(sale));S('Custo',money(cost));
+  if(frete>0){S('Frete na compra (deduzido do custo para o ICMS)',money(cost)+' × '+pct(frete)+' = '+money(cost*frete));S('ICMS efetivo na compra: % ICMS × (1 − frete)',pct(ic)+' × (1 − '+pct(frete)+') = '+pct(icEf));}
+  steps=steps.concat(r.steps);
+ }
+ const cfv=base*cf, eb=contribution-cfv, irv=eb*ir, luc=eb-irv;
+ H('Resultado');
+ S('% Mg Ctb',money(contribution)+' ÷ '+money(base)+' = '+pct(contribution/base));
+ S('Custo fixo',money(base)+' × '+pct(cf)+' = '+money(cfv));
+ S('EBITDA',money(contribution)+' − '+money(cfv)+' = '+money(eb));
+ S('Receita líquida',recTxt+' = '+money(recLiq));
+ S('Margem EBITDA',money(eb)+' ÷ '+money(recLiq)+' = '+pct(eb/recLiq));
+ S('IR/CSLL',money(eb)+' × '+pct(ir)+' = '+money(irv));
+ S('Lucro líquido',money(eb)+' − '+money(irv)+' = '+money(luc));
+ S('Margem líquida',money(luc)+' ÷ '+money(recLiq)+' = '+pct(luc/recLiq));
+ el('passos').innerHTML=stepRows(steps);
+ el('status').textContent='Cálculo atualizado para '+cfg.aba+', modelo '+(modelo==='atual'?'atual':'novo')+'.';
+}
+['custoNovoModo','cbsIbsBaseIcms','ivaModo','modelo'].forEach(id=>el(id).addEventListener('change',calculate));
+el('situacao').addEventListener('change',renderFields);
+el('calc').addEventListener('click',calculate);
+el('reset').addEventListener('click',renderFields);
+renderFields();
+</script></body></html>
